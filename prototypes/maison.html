@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison & DÃ©coration - Tsena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10B981; --primary-light: #34D399; --primary-dark: #059669;
+            --bg-primary: #FFFFFF; --bg-secondary: #F8F8F8; --bg-tertiary: #F0F0F0;
+            --text-primary: #1A1A1A; --text-secondary: #6B7280; --text-tertiary: #9CA3AF;
+            --glass-bg: rgba(255, 255, 255, 0.7); --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 100%); color: var(--text-primary); line-height: 1.6; padding-bottom: 80px; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        button { border: none; cursor: pointer; transition: all 0.3s ease; font-family: 'Inter', sans-serif; }
+        header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); background: var(--glass-bg); border-bottom: 1px solid var(--glass-border); padding: 12px 16px; }
+        .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .logo { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; white-space: nowrap; cursor: pointer; }
+        .search-wrapper { flex: 1; max-width: 500px; }
+        .search-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 24px; backdrop-filter: blur(20px); transition: all 0.3s ease; }
+        .search-bar:focus-within { background: rgba(255, 255, 255, 0.85); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
+        .search-bar i { color: var(--text-tertiary); font-size: 16px; }
+        .search-bar input { border: none; background: transparent; width: 100%; outline: none; font-size: 14px; color: var(--text-primary); }
+        .search-bar input::placeholder { color: var(--text-tertiary); }
+        .header-actions { display: none; gap: 8px; }
+        .icon-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 18px; }
+        .icon-btn:hover { background: rgba(16, 185, 129, 0.1); border-color: var(--primary); }
+                .back-bar {
+            padding: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.9);
+        }
+.page-header { padding: 24px 16px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(52, 211, 153, 0.04) 100%); border-bottom: 1px solid var(--glass-border); }
+        .page-header h1 { max-width: 1200px; margin: 0 auto; font-size: 28px; font-weight: 700; }
+        .filters-section { max-width: 1200px; margin: 0 auto; padding: 20px 16px; display: flex; gap: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .filter-chip { flex-shrink: 0; padding: 8px 14px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--text-primary); cursor: pointer; }
+        .filter-chip:hover, .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .main-container { max-width: 1200px; margin: 0 auto; padding: 0 16px 32px; }
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .product-card { backdrop-filter: blur(10px); background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); border-color: rgba(16, 185, 129, 0.3); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.15); }
+        .product-image-container { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+        .product-image-container i { font-size: 48px; color: var(--text-tertiary); }
+        .product-badge { position: absolute; top: 8px; right: 8px; padding: 4px 10px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border-radius: 8px; font-size: 12px; font-weight: 600; }
+        .product-info { padding: 14px; }
+        .product-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+        .product-seller { font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .product-price { font-size: 16px; font-weight: 700; color: var(--primary); }
+        .btn-add-cart { flex: 1; padding: 8px 12px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border-radius: 10px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .btn-add-cart:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+        .floating-btn { position: fixed; bottom: 90px; right: 16px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #25d366, #20ba5b); color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4); z-index: 50; animation: float 3s ease-in-out infinite; }
+        .floating-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 80px; background: var(--glass-bg); border-top: 1px solid var(--glass-border); backdrop-filter: blur(20px); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-tertiary); font-size: 12px; font-weight: 500; padding: 8px 0; }
+        .nav-item i { font-size: 20px; transition: all 0.3s ease; }
+        .nav-item:hover { color: var(--primary); }
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; } .header-actions { display: flex; } .bottom-nav { display: none; } .floating-btn { bottom: 30px; }
+            .page-header h1 { font-size: 36px; } .products-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        }
+        @media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo"><i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>Tsena</a>
+            <div class="search-wrapper">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn"><i class="fas fa-bell"></i></button>
+                <button class="icon-btn"><i class="fas fa-shopping-cart"></i></button>
+                <button class="icon-btn"><i class="fas fa-user"></i></button>
+            </div>
+        </div>
+    </header>
+
+        <div class="back-bar">
+        <button type="button" class="back-btn js-back-button" data-fallback="categories.html">
+            <i class="fas fa-arrow-left"></i>
+            Retour
+        </button>
+    </div>
+
+    <div class="page-header"><h1>Maison & DÃ©coration</h1></div>
+
+    <div class="filters-section">
+        <div class="filter-chip active">Tous</div>
+        <div class="filter-chip">Mobilier</div>
+        <div class="filter-chip">DÃ©coration</div>
+        <div class="filter-chip">Cuisine</div>
+        <div class="filter-chip">Salle de bain</div>
+        <div class="filter-chip">Literie</div>
+    </div>
+
+    <div class="main-container">
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-couch"></i><span class="product-badge">-30%</span></div>
+                <div class="product-info">
+                    <div class="product-title">CanapÃ© 3 places</div>
+                    <div class="product-seller">HomeFurniture</div>
+                    <div class="product-footer"><div class="product-price">850 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-table"></i></div>
+                <div class="product-info">
+                    <div class="product-title">Table Ã  manger 6 places</div>
+                    <div class="product-seller">WoodDesign</div>
+                    <div class="product-footer"><div class="product-price">420 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-bed"></i><span class="product-badge">Nouveau</span></div>
+                <div class="product-info">
+                    <div class="product-title">Lit Queen Size</div>
+                    <div class="product-seller">BedComfort</div>
+                    <div class="product-footer"><div class="product-price">650 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-lamp"></i></div>
+                <div class="product-info">
+                    <div class="product-title">Lampadaire Design</div>
+                    <div class="product-seller">LightStyle</div>
+                    <div class="product-footer"><div class="product-price">95 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-utensils"></i></div>
+                <div class="product-info">
+                    <div class="product-title">Batterie cuisine 10 piÃ¨ces</div>
+                    <div class="product-seller">KitchenPro</div>
+                    <div class="product-footer"><div class="product-price">180 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-mirror"></i></div>
+                <div class="product-info">
+                    <div class="product-title">Miroir mural design</div>
+                    <div class="product-seller">DecorArt</div>
+                    <div class="product-footer"><div class="product-price">65 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-rug"></i></div>
+                <div class="product-info">
+                    <div class="product-title">Tapis salon 200x300cm</div>
+                    <div class="product-seller">RugWorld</div>
+                    <div class="product-footer"><div class="product-price">240 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container"><i class="fas fa-plant"></i></div>
+                <div class="product-info">
+                    <div class="product-title">Pot plante XXL</div>
+                    <div class="product-seller">GreenHome</div>
+                    <div class="product-footer"><div class="product-price">45 000 Ar</div><button class="btn-add-cart"><i class="fas fa-cart-plus"></i></button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/261" class="floating-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></a>
+        <a href="tendances.html" class="nav-item"><i class="fas fa-fire"></i><span>Tendances</span></a>
+        <a href="cart.html" class="nav-item"><i class="fas fa-shopping-cart"></i><span>Panier</span></a>
+        <a href="#" class="nav-item"><i class="fas fa-heart"></i><span>Favoris</span></a>
+        <a href="account.html" class="nav-item"><i class="fas fa-user"></i><span>Compte</span></a>
+    </nav>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+

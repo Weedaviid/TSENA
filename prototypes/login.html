@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Tsena</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-light: #34D399;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B7280;
+      --glass-bg: rgba(255,255,255,0.75);
+      --glass-border: rgba(255,255,255,0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #d1fae5 0%, transparent 45%),
+        radial-gradient(circle at 80% 100%, #a7f3d0 0%, transparent 40%),
+        linear-gradient(180deg, #f7f9f8, #eef4f1);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(15px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0,0,0,.08);
+    }
+    .brand {
+      font-size: 30px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .subtitle { color: var(--text-secondary); margin-bottom: 18px; }
+    form { display: grid; gap: 12px; }
+    label {
+      font-size: 13px;
+      color: #374151;
+      font-weight: 600;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffffd9;
+    }
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16,185,129,.14);
+    }
+    .input-wrap i { color: #9ca3af; }
+    input {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      font-size: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      margin-top: 4px;
+    }
+    .meta {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #4b5563;
+    }
+    .meta a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <div class="brand">Tsena</div>
+    <p class="subtitle">Connectez-vous pour gerer vos ventes, vos achats et votre compte.</p>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="login-email">Adresse e-mail</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope"></i>
+          <input id="login-email" type="email" placeholder="vous@example.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Mot de passe</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock"></i>
+          <input id="login-password" type="password" minlength="6" placeholder="Minimum 6 caracteres" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Se connecter</button>
+    </form>
+
+    <div class="meta">
+      <a href="index.html">Retour accueil</a>
+      <a href="account.html">Mon compte</a>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

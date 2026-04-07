@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendre - Tsena</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-light: #34D399;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B7280;
+      --glass-bg: rgba(255,255,255,0.72);
+      --glass-border: rgba(255,255,255,0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, #fafafa, #eef6f2);
+      padding-bottom: 90px;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 16px;
+    }
+    .head-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .icon-btn[data-count]:after {
+      content: attr(data-count);
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .back-bar {
+      padding: 4px 0;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .hero {
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; }
+    .hero p { color: var(--text-secondary); }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat {
+      backdrop-filter: blur(12px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-secondary); }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      backdrop-filter: blur(12px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card h2 { margin-bottom: 10px; }
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    label { font-size: 13px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      outline: none;
+      background: #ffffffde;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16,185,129,.14);
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+    .seller-list {
+      display: grid;
+      gap: 10px;
+    }
+    .seller-item {
+      border: 1px solid #dbe4df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffffd9;
+      display: grid;
+      gap: 8px;
+    }
+    .seller-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .seller-item-head h3 { font-size: 16px; }
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 5px 9px;
+    }
+    .status-badge.active {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .status-badge.sold {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+    }
+    .seller-item-meta { font-size: 13px; color: #6b7280; }
+    .seller-item-desc { font-size: 14px; color: #374151; }
+    .seller-item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn.mark-sold { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .mini-btn.delete { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .empty-state { color: #6b7280; font-size: 14px; }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 78px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-top: 1px solid var(--glass-border);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .nav-item.active { color: var(--primary); }
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .layout { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-wrap">
+      <a class="logo" href="index.html">Tsena</a>
+      <div class="actions">
+        <a href="cart.html" class="icon-btn js-go-cart js-cart-link"><i class="fas fa-shopping-cart"></i></a>
+        <a href="account.html" class="icon-btn js-go-account"><i class="fas fa-user"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="back-bar">
+      <button type="button" class="back-btn js-back-button" data-fallback="index.html">
+        <i class="fas fa-arrow-left"></i>
+        Retour
+      </button>
+    </div>
+
+    <section class="hero">
+      <h1>Espace Vendeur</h1>
+      <p>Publiez vos articles, suivez vos annonces et marquez-les vendues quand la transaction est finalisee.</p>
+    </section>
+
+    <section class="stats">
+      <article class="stat">
+        <div class="stat-label">Annonces actives</div>
+        <div id="sell-active-count" class="stat-value">0</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">Total annonces</div>
+        <div id="sell-total-count" class="stat-value">0</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">Valeur potentielle</div>
+        <div id="sell-potential-revenue" class="stat-value">0 Ar</div>
+      </article>
+    </section>
+
+    <section class="layout">
+      <article class="card">
+        <h2>Publier une annonce</h2>
+        <form id="sell-form" class="form-grid">
+          <div class="field">
+            <label for="sell-title">Titre</label>
+            <input id="sell-title" type="text" placeholder="Ex: Smartphone Samsung A54" required>
+          </div>
+
+          <div class="field">
+            <label for="sell-category">Categorie</label>
+            <select id="sell-category">
+              <option>Électronique</option>
+              <option>Vêtements</option>
+              <option>Maison</option>
+              <option>Sports</option>
+              <option>Services</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sell-price">Prix (Ar)</label>
+            <input id="sell-price" type="text" inputmode="numeric" placeholder="Ex: 120000" required>
+          </div>
+
+          <div class="field">
+            <label for="sell-description">Description</label>
+            <textarea id="sell-description" placeholder="Etat du produit, details utiles, conditions..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Publier</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Mes annonces</h2>
+        <div id="seller-listings" class="seller-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></a>
+    <a href="categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Catégories</span></a>
+    <a href="sell.html" class="nav-item active"><i class="fas fa-store"></i><span>Vendre</span></a>
+    <a href="cart.html" class="nav-item"><i class="fas fa-shopping-cart"></i><span>Panier</span></a>
+    <a href="account.html" class="nav-item"><i class="fas fa-user"></i><span>Compte</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier - Tsena</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-light: #34D399;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B7280;
+      --glass-bg: rgba(255,255,255,0.72);
+      --glass-border: rgba(255,255,255,0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fafafa, #f1f7f4);
+      color: var(--text-primary);
+      padding-bottom: 90px;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 16px;
+    }
+    .head-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .icon-btn[data-count]:after {
+      content: attr(data-count);
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px 28px; }
+    .title { font-size: 28px; margin-bottom: 14px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card {
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .cart-list { display: grid; gap: 10px; }
+    .cart-item {
+      border: 1px solid #dbe4df;
+      border-radius: 12px;
+      padding: 10px;
+      background: #ffffffd8;
+      display: grid;
+      gap: 10px;
+    }
+    .cart-item-title { font-weight: 700; }
+    .cart-item-meta { color: var(--text-secondary); font-size: 13px; }
+    .cart-item-price { color: var(--primary); font-weight: 700; }
+    .cart-item-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .qty { min-width: 24px; text-align: center; font-weight: 700; }
+    .remove-btn {
+      border: 1px solid #fecaca;
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .empty-state { color: #6b7280; }
+    .summary h2 { margin-bottom: 10px; }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: #374151;
+    }
+    .sum-total {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+    .btn-ghost {
+      margin-top: 8px;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      background: #ecfdf5;
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 78px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-top: 1px solid var(--glass-border);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .nav-item.active { color: var(--primary); }
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .layout { grid-template-columns: 1.5fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-wrap">
+      <a class="logo" href="index.html">Tsena</a>
+      <div class="actions">
+        <a href="account.html" class="icon-btn js-go-account"><i class="fas fa-user"></i></a>
+        <a href="cart.html" class="icon-btn js-go-cart js-cart-link"><i class="fas fa-shopping-cart"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="title">Mon Panier</h1>
+
+    <section class="layout">
+      <article class="card">
+        <div id="cart-items" class="cart-list"></div>
+      </article>
+
+      <aside class="card summary">
+        <h2>RÃ©sumÃ©</h2>
+        <div class="sum-row"><span>QuantitÃ© totale</span><strong id="cart-total-qty">0</strong></div>
+        <div class="sum-total"><span>Total</span><span id="cart-total-price">0 Ar</span></div>
+        <button id="checkout-btn" class="btn btn-primary">Valider la commande</button>
+        <a href="categories.html" class="btn btn-ghost">Continuer mes achats</a>
+      </aside>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></a>
+    <a href="categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>CatÃ©gories</span></a>
+    <a href="cart.html" class="nav-item active"><i class="fas fa-shopping-cart"></i><span>Panier</span></a>
+    <a href="account.html" class="nav-item"><i class="fas fa-user"></i><span>Compte</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

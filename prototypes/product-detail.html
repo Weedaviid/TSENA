@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DÃ©tail Article - Tsena</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-light: #34D399;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B7280;
+      --glass-bg: rgba(255,255,255,0.72);
+      --glass-border: rgba(255,255,255,0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #FAFAFA, #F3F6F4);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 16px;
+    }
+    .header-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .icon-btn[data-count]:after {
+      content: attr(data-count);
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: white;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+            .back-bar {
+            padding: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.9);
+        }
+.product-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .glass-card {
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .gallery {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, #e8efec, #f5faf7);
+      position: relative;
+    }
+    .gallery i { font-size: 72px; color: #94a3b8; }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .content { padding: 16px; }
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .seller { color: var(--text-secondary); margin-bottom: 10px; }
+    .price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .desc {
+      color: #374151;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+    .btn-secondary {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+    .rating-block { padding: 16px; margin-top: 16px; }
+    .stars {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 12px;
+      font-size: 26px;
+    }
+    .star {
+      color: #d1d5db;
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+    .star:hover { transform: scale(1.1); }
+    .star.active { color: #f59e0b; }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16,185,129,.15);
+    }
+    .submit-wrap { margin-top: 10px; }
+    .reviews { margin-top: 18px; display: grid; gap: 10px; }
+    .review-item {
+      border: 1px solid #dbe4df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffffd9;
+    }
+    .review-stars { color: #f59e0b; font-weight: 700; }
+    .review-text { margin: 4px 0; }
+    .review-date { font-size: 12px; color: #6b7280; }
+    .empty-reviews { color: #6b7280; font-size: 14px; }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 78px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-top: 1px solid var(--glass-border);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .nav-item.active { color: var(--primary); }
+    @media (min-width: 860px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .product-layout { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .gallery { min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-wrap">
+      <a class="logo" href="index.html">Tsena</a>
+      <div class="header-actions">
+        <a class="icon-btn js-go-cart js-cart-link" href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+        <a class="icon-btn js-go-account" href="account.html"><i class="fas fa-user"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+        <div class="back-bar">
+        <button type="button" class="back-btn js-back-button" data-fallback="categories.html">
+            <i class="fas fa-arrow-left"></i>
+            Retour
+        </button>
+    </div>
+
+    <section class="product-layout">
+      <article class="glass-card">
+        <div class="gallery">
+          <span class="badge">Best Seller</span>
+          <i class="fas fa-image"></i>
+        </div>
+      </article>
+
+      <article class="glass-card content">
+        <h1 id="pd-title" class="title">Article premium</h1>
+        <p class="seller">Vendeur: <span id="pd-seller">Tsena Store</span></p>
+        <p id="pd-price" class="price">120 000 Ar</p>
+        <p class="desc">
+          Produit de haute qualite avec finition soignee. Livraison rapide selon la zone,
+          paiement a la reception possible, et retour accepte sous conditions.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Authentique</span>
+          <span class="tag">Stock Limite</span>
+          <span class="tag">Garantie 30 jours</span>
+        </div>
+
+        <div class="action-row">
+          <button id="pd-add-cart" class="btn btn-primary"><i class="fas fa-cart-plus"></i> Ajouter au panier</button>
+          <a class="btn btn-secondary js-go-cart" href="cart.html"><i class="fas fa-bag-shopping"></i> Voir panier</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="glass-card rating-block">
+      <h2>Noter cet article</h2>
+      <p>Donnez une note de 1 a 5 etoiles: <strong id="rating-value">0</strong>/5</p>
+      <div class="stars" aria-label="Choisir la note">
+        <span class="star" data-value="1">â˜…</span>
+        <span class="star" data-value="2">â˜…</span>
+        <span class="star" data-value="3">â˜…</span>
+        <span class="star" data-value="4">â˜…</span>
+        <span class="star" data-value="5">â˜…</span>
+      </div>
+
+      <label for="review-comment">Commentaire</label>
+      <textarea id="review-comment" placeholder="Partagez votre experience... "></textarea>
+      <div class="submit-wrap">
+        <button id="submit-review" class="btn btn-primary">Publier mon avis</button>
+      </div>
+
+      <div id="reviews-list" class="reviews"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></a>
+    <a href="categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>CatÃ©gories</span></a>
+    <a href="cart.html" class="nav-item active js-go-cart"><i class="fas fa-shopping-cart"></i><span>Panier</span></a>
+    <a href="account.html" class="nav-item"><i class="fas fa-user"></i><span>Compte</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
