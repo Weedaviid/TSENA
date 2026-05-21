@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-21" etag="classes" version="1.0">
+  <diagram name="Classes" id="classes">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Profile Class -->
+        <mxCell id="profile" value="Profile&#xa;―――――――――&#xa;id: UUID&#xa;first_name: string&#xa;last_name: string&#xa;phone: string&#xa;avatar_url: string&#xa;is_seller: boolean&#xa;is_phone_verified: boolean&#xa;created_at: Date&#xa;updated_at: Date" style="rectangle;whiteSpace=wrap;html=1;fontSize=9;align=left;verticalAlign=top;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="50" y="50" width="180" height="200" as="geometry"/>
+        </mxCell>
+        
+        <!-- Product Class -->
+        <mxCell id="product" value="Product&#xa;―――――――――&#xa;id: UUID&#xa;seller_id: UUID&#xa;title: string&#xa;category: string&#xa;price: number&#xa;description: string&#xa;image_url: string&#xa;is_sold: boolean&#xa;created_at: Date&#xa;updated_at: Date" style="rectangle;whiteSpace=wrap;html=1;fontSize=9;align=left;verticalAlign=top;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="350" y="50" width="180" height="220" as="geometry"/>
+        </mxCell>
+        
+        <!-- Review Class -->
+        <mxCell id="review" value="Review&#xa;―――――――――&#xa;id: UUID&#xa;product_id: UUID&#xa;reviewer_id: UUID&#xa;rating: number (1-5)&#xa;comment: string&#xa;created_at: Date" style="rectangle;whiteSpace=wrap;html=1;fontSize=9;align=left;verticalAlign=top;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="650" y="50" width="180" height="160" as="geometry"/>
+        </mxCell>
+        
+        <!-- CartItem Class -->
+        <mxCell id="cart" value="CartItem&#xa;―――――――――&#xa;product_id: UUID&#xa;title: string&#xa;price: number&#xa;quantity: number&#xa;image_url: string" style="rectangle;whiteSpace=wrap;html=1;fontSize=9;align=left;verticalAlign=top;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="50" y="380" width="180" height="140" as="geometry"/>
+        </mxCell>
+        
+        <!-- Order Class -->
+        <mxCell id="order" value="Order&#xa;―――――――――&#xa;order_id: UUID&#xa;product_id: UUID&#xa;buyer_id: UUID&#xa;amount: number&#xa;timestamp: Date&#xa;status: string" style="rectangle;whiteSpace=wrap;html=1;fontSize=9;align=left;verticalAlign=top;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="350" y="380" width="180" height="160" as="geometry"/>
+        </mxCell>
+        
+        <!-- Relationships -->
+        <!-- Profile -> Product (seller) -->
+        <mxCell id="rel1" edge="1" parent="1" source="profile" target="product">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="120" as="sourcePoint"/>
+            <mxPoint x="350" y="120" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label1" value="seller_id&#xa;1..*" style="fontSize=9;align=center;edgeLabel;html=1;resizable=0;autosize=1;" vertex="1" connectable="0" parent="rel1">
+          <mxGeometry x="265" y="100" width="60" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- Product -> Review -->
+        <mxCell id="rel2" edge="1" parent="1" source="product" target="review">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="120" as="sourcePoint"/>
+            <mxPoint x="650" y="120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label2" value="product_id&#xa;1..*" style="fontSize=9;align=center;edgeLabel;html=1;resizable=0;autosize=1;" vertex="1" connectable="0" parent="rel2">
+          <mxGeometry x="570" y="100" width="60" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- Profile -> Review (reviewer) -->
+        <mxCell id="rel3" edge="1" parent="1" source="profile" target="review">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="80" as="sourcePoint"/>
+            <mxPoint x="650" y="100" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="440" y="20"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label3" value="reviewer_id" style="fontSize=9;align=center;edgeLabel;html=1;resizable=0;autosize=1;" vertex="1" connectable="0" parent="rel3">
+          <mxGeometry x="440" y="30" width="70" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Product -> CartItem -->
+        <mxCell id="rel4" edge="1" parent="1" source="product" target="cart">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="350" y="250" as="sourcePoint"/>
+            <mxPoint x="230" y="380" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="200" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label4" value="product_id" style="fontSize=9;align=center;edgeLabel;html=1;resizable=0;autosize=1;" vertex="1" connectable="0" parent="rel4">
+          <mxGeometry x="270" y="310" width="70" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Product -> Order -->
+        <mxCell id="rel5" edge="1" parent="1" source="product" target="order">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="270" as="sourcePoint"/>
+            <mxPoint x="440" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label5" value="product_id&#xa;1..*" style="fontSize=9;align=center;edgeLabel;html=1;resizable=0;autosize=1;" vertex="1" connectable="0" parent="rel5">
+          <mxGeometry x="450" y="320" width="60" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- Profile -> Order (buyer) -->
+        <mxCell id="rel6" edge="1" parent="1" source="profile" target="order">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="430" as="sourcePoint"/>
+            <mxPoint x="350" y="430" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label6" value="buyer_id&#xa;1..*" style="fontSize=9;align=center;edgeLabel;html=1;resizable=0;autosize=1;" vertex="1" connectable="0" parent="rel6">
+          <mxGeometry x="265" y="410" width="60" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

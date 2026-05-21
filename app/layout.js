@@ -2,12 +2,12 @@ import "../styles/style.css";
 
 export const metadata = {
   title: "Tsena – Marketplace malgache",
-  description: "Achetez et vendez facilement sur Tsena",
+  description: "Mividiana sy mivarota mora amin'i Tsena",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="mg">
       <head>
         <link
           rel="stylesheet"

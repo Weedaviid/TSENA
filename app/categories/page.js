@@ -25,9 +25,9 @@ export default function CategoriesPage() {
         <div className="container">
           <div className="page-header">
             <button className="back-btn" onClick={() => router.back()}>
-              <i className="fas fa-arrow-left" /> Retour
+              <i className="fas fa-arrow-left" /> Hiverina
             </button>
-            <h1 className="page-title">Catégories</h1>
+            <h1 className="page-title">Sokajy</h1>
           </div>
 
           <div className="categories-grid">

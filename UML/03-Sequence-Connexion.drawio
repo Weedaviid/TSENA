@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-21" etag="sequence-login" version="1.0">
+  <diagram name="Sequence - Login" id="sequence-login">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Acteurs -->
+        <mxCell id="user" value="User" style="shape=umlActor;verticalLabelPosition=bottom;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="40" height="60" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="browser" value="Browser" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="30" width="100" height="40" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="nextjs" value="Next.js" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="30" width="100" height="40" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="service" value="authService" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="30" width="100" height="40" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="supabase" value="Supabase" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="30" width="100" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- Lifelines -->
+        <mxCell id="line1" edge="1" parent="1" source="browser" target="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=1 1;">
+          <mxGeometry relative="1" as="geometry" width="0" height="400"/>
+        </mxCell>
+        
+        <!-- Messages -->
+        <mxCell id="m1" value="1: Email + Password" edge="1" parent="1" source="user" target="browser">
+          <mxGeometry x="50" y="120" width="100" height="40" relative="1" as="geometry">
+            <mxPoint x="50" y="120" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m2" value="2: Form Submit" edge="1" parent="1" source="browser" target="nextjs">
+          <mxGeometry x="150" y="160" width="200" height="40" relative="1" as="geometry">
+            <mxPoint x="150" y="160" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m3" value="3: signInWithEmail()" edge="1" parent="1" source="nextjs" target="service">
+          <mxGeometry x="350" y="200" width="200" height="40" relative="1" as="geometry">
+            <mxPoint x="350" y="200" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m4" value="4: supabase.auth.signInWithPassword()" edge="1" parent="1" source="service" target="supabase">
+          <mxGeometry x="550" y="240" width="200" height="40" relative="1" as="geometry">
+            <mxPoint x="550" y="240" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m5" value="5: JWT Token" edge="1" parent="1" source="supabase" target="service">
+          <mxGeometry x="650" y="280" width="100" height="40" relative="1" as="geometry">
+            <mxPoint x="650" y="280" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m6" value="6: Session + Token" edge="1" parent="1" source="service" target="nextjs">
+          <mxGeometry x="450" y="320" width="100" height="40" relative="1" as="geometry">
+            <mxPoint x="450" y="320" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m7" value="7: Redirect Dashboard" edge="1" parent="1" source="nextjs" target="browser">
+          <mxGeometry x="250" y="360" width="100" height="40" relative="1" as="geometry">
+            <mxPoint x="250" y="360" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="m8" value="8: Show Dashboard" edge="1" parent="1" source="browser" target="user">
+          <mxGeometry x="100" y="400" width="100" height="40" relative="1" as="geometry">
+            <mxPoint x="100" y="400" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

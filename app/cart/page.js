@@ -25,26 +25,26 @@ export default function CartPage() {
       <main className="page">
         <div className="container">
           <button className="back-btn" onClick={() => router.back()}>
-            <i className="fas fa-arrow-left" /> Retour
+            <i className="fas fa-arrow-left" /> Hiverina
           </button>
 
-          <h1 className="page-title">Mon panier</h1>
+          <h1 className="page-title">Haronako</h1>
 
           {checkedOut ? (
             <div className="glass card-pad checkout-success">
               <i className="fas fa-check-circle" style={{ fontSize: "2.5rem", color: "var(--color-primary)", marginBottom: "1rem" }} />
-              <h2>Commande confirmée !</h2>
-              <p className="muted">Merci pour votre achat. Vos articles sont en cours de préparation.</p>
+              <h2>Voamarina ny kaomandy!</h2>
+              <p className="muted">Misaotra tamin'ny fividianana. Eo am-panomanana ny entanao.</p>
               <button className="btn btn-primary" onClick={() => router.push("/")}>
-                Continuer mes achats
+                Hanohy hividy
               </button>
             </div>
           ) : cart.length === 0 ? (
             <div className="glass card-pad empty-state">
               <i className="fas fa-cart-shopping" style={{ fontSize: "2.5rem", color: "var(--color-muted)", marginBottom: "1rem" }} />
-              <p className="muted">Votre panier est vide.</p>
+              <p className="muted">Tsy misy entana ao anaty haronao.</p>
               <button className="btn btn-primary" onClick={() => router.push("/categories")}>
-                Parcourir les produits
+                Hijery entana
               </button>
             </div>
           ) : (
@@ -81,12 +81,12 @@ export default function CartPage() {
 
               <div className="glass card-pad cart-summary">
                 <div className="cart-summary-row">
-                  <span>{cartCount} article{cartCount > 1 ? "s" : ""}</span>
+                  <span>{cartCount} entana</span>
                   <strong>{formatAr(cartTotal)}</strong>
                 </div>
                 <div className="cart-summary-row muted" style={{ fontSize: "0.85rem" }}>
-                  <span>Livraison</span>
-                  <span>À calculer</span>
+                  <span>Fanaterana</span>
+                  <span>Hokajiana</span>
                 </div>
                 <hr className="divider" />
                 <div className="cart-summary-row total-row">
@@ -94,10 +94,10 @@ export default function CartPage() {
                   <strong className="total-price">{formatAr(cartTotal)}</strong>
                 </div>
                 <button className="btn btn-primary btn-block" onClick={handleCheckout}>
-                  <i className="fas fa-lock" /> Valider la commande
+                  <i className="fas fa-lock" /> Hamarana ny kaomandy
                 </button>
                 <button className="btn btn-ghost btn-block" onClick={clearCart}>
-                  Vider le panier
+                  Fafao ny harona
                 </button>
               </div>
             </>

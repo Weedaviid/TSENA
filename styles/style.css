@@ -7,6 +7,7 @@
 	--text-muted: #6b7280;
 	--glass-bg: rgba(255, 255, 255, 0.72);
 	--glass-border: rgba(255, 255, 255, 0.25);
+	--border: rgba(16, 24, 40, 0.12);
 }
 
 * {
@@ -100,7 +101,18 @@ a {
 	font-size: 11px;
 	font-weight: 700;
 	display: grid;
+	transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 	place-items: center;
+
+.icon-btn:hover {
+	transform: translateY(-1px);
+	border-color: rgba(16, 185, 129, 0.35);
+	background: rgba(255, 255, 255, 0.9);
+}
+
+.icon-btn i {
+	font-size: 15px;
+}
 }
 
 .page {
@@ -713,6 +725,21 @@ a {
 .brand { font-size: 28px; font-weight: 900; color: var(--primary); letter-spacing: -1px; }
 
 .login-card { display: flex; flex-direction: column; gap: 20px; }
+.auth-card {
+	box-shadow: 0 18px 50px rgba(16, 24, 40, 0.08);
+}
+.auth-stack { gap: 16px; }
+.auth-copy { display: flex; flex-direction: column; gap: 8px; }
+.auth-title { font-size: 1.6rem; line-height: 1.1; }
+.auth-subtitle { color: var(--text-muted); line-height: 1.5; font-size: 0.95rem; }
+.auth-actions { display: flex; gap: 10px; }
+.auth-actions .btn { flex: 1; }
+.otp-field {
+	text-align: center;
+	letter-spacing: 0.35em;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
 .tab-switcher {
   display: flex;
   background: #f1f5f9;
@@ -730,6 +757,11 @@ a {
 .login-form { display: flex; flex-direction: column; gap: 14px; }
 .login-footer { text-align: center; font-size: 13px; }
 .login-footer a { color: var(--primary); font-weight: 600; }
+
+@media (max-width: 500px) {
+	.auth-actions { flex-direction: column; }
+	.otp-field { letter-spacing: 0.22em; }
+}
 
 /* ─────────────────────────────────────────────
    Alerts
@@ -810,7 +842,7 @@ textarea.field { min-height: 90px; resize: vertical; }
 .field-hint { display: block; font-size: .8rem; margin-top: .25rem; }
 .field-hint.error { color: #ef4444; }
 
-/* ----------------------- Produit � description + badge ----------------------- */
+/* ----------------------- Produit � description + badge ----------------------- */
 .product-description { font-size: .9rem; color: var(--color-muted); line-height: 1.5; margin: .5rem 0; }
 .product-badge {
   position: absolute;

@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "../../components/Navbar";
-import { formatAr, useCartState, useViewedState, usePurchasesState, useAuth } from "../../lib/store";
+import { formatAr, useCartState, useViewedState, usePurchasesState } from "../../lib/store";
 import { supabase } from "../../lib/supabase";
-import { signOut } from "../../lib/auth";
+import { logout } from "../../services/authService";
+import { useProtectedRoute } from "../../hooks/useProtectedRoute";
 
 function StatCard({ icon, label, value }) {
   return (
@@ -22,7 +23,7 @@ export default function AccountPage() {
   const { cartCount } = useCartState();
   const { viewed } = useViewedState();
   const { purchases } = usePurchasesState();
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useProtectedRoute();
 
   const [listings, setListings] = useState([]);
 
@@ -41,7 +42,7 @@ export default function AccountPage() {
   const activeListings = listings.filter((l) => !l.is_sold);
 
   const handleLogout = async () => {
-    try { await signOut(); } catch {}
+    try { await logout(); } catch {}
     router.push("/login");
   };
 
@@ -49,24 +50,12 @@ export default function AccountPage() {
     ? `${profile.first_name} ${profile.last_name}`
     : user?.email ?? "Mpampiasa";
 
-  if (!authLoading && !user) {
-    return (
-      <>
-        <Navbar cartCount={cartCount} />
-        <main className="page page-centered">
-          <div className="container container-sm">
-            <div className="glass card-pad" style={{ textAlign: "center" }}>
-              <i className="fas fa-user-circle" style={{ fontSize: "3rem", color: "var(--primary)", marginBottom: "1rem", display: "block" }} />
-              <h2>Ny kaontiko</h2>
-              <p className="muted">Hidira mba hahazoana fianakaviana ao.</p>
-              <button className="btn btn-primary" onClick={() => router.push("/login")}>
-                Hiditra
-              </button>
-            </div>
-          </div>
-        </main>
-      </>
-    );
+  if (authLoading) {
+    return <main className="page page-centered"><div className="container container-sm"><div className="glass card-pad empty-state"><i className="fas fa-spinner fa-spin" /><p>Mampiditra...</p></div></div></main>;
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (
@@ -93,32 +82,32 @@ export default function AccountPage() {
 
           <div className="stats-grid">
             <StatCard icon="fa-shopping-bag" label="Nividy" value={purchases.length} />
-            <StatCard icon="fa-history" label="Nitsikita" value={viewed.length} />
-            <StatCard icon="fa-chart-line" label="Fipanondro" value={activeListings.length} />
+            <StatCard icon="fa-history" label="Nojerena" value={viewed.length} />
+            <StatCard icon="fa-chart-line" label="Entana mavitrika" value={activeListings.length} />
             <StatCard icon="fa-check-circle" label="Nivaro" value={soldListings.length} />
           </div>
 
           <section className="section">
-            <h2 className="section-title">Haingana-mariky</h2>
+            <h2 className="section-title">Fidirana haingana</h2>
             <div className="quick-actions">
               <button className="quick-action" onClick={() => router.push("/sell")}>
                 <i className="fas fa-tag" />
-                <span>Mamoaka fipanondroana</span>
+                <span>Hamoaka entana</span>
               </button>
               <button className="quick-action" onClick={() => router.push("/cart")}>
                 <i className="fas fa-cart-shopping" />
-                <span>Loto ({cartCount})</span>
+                <span>Harona ({cartCount})</span>
               </button>
               <button className="quick-action" onClick={() => router.push("/categories")}>
                 <i className="fas fa-th" />
-                <span>Karapìsa</span>
+                <span>Sokajy</span>
               </button>
             </div>
           </section>
 
           {viewed.length > 0 && (
             <section className="section">
-              <h2 className="section-title">Nitsikita ningalim</h2>
+              <h2 className="section-title">Nojerena farany</h2>
               <div className="items-list">
                 {viewed.slice(0, 5).map((p) => (
                   <div key={p.id} className="glass card-pad item-row">
